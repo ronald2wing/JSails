@@ -1,0 +1,10 @@
+<!-- The state a post page renders for a slug no post has. -->
+<template>
+  <header class="mb-10">
+    <p class="eyebrow mb-4">404</p>
+    <h1 class="display text-4xl sm:text-5xl">Post not found</h1>
+    <p class="mt-4 text-lg text-base-content/65">That post does not exist or was removed.</p>
+    <hr class="rule mt-8" />
+  </header>
+  <a class="tag-link text-sm" href="/blog">&larr; Back to the archive</a>
+</template>

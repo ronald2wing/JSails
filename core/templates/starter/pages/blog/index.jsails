@@ -1,0 +1,83 @@
+<!--
+  The archive: every post, grouped by year of publication.
+
+  `blogIndex(posts)` answers the posts newest-first, so grouping keeps that
+  order without a second sort. The `tags` taxonomy supplies the term slugs of
+  each post's tag badges.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+import { blogIndex, readingTime, type ContentPage } from '@jsails/content';
+
+/** Head metadata for the archive page. */
+export const metadata: PageMetadata = {
+  title: `Archive — ${site.title}`,
+  canonical: '/blog',
+};
+
+/** A post with its derived reading time. */
+interface Entry {
+  readonly page: ContentPage;
+  readonly minutes: number;
+}
+
+/** One year's worth of posts, newest-first within the year. */
+interface YearGroup {
+  readonly year: string;
+  readonly entries: Entry[];
+}
+
+/** Group the newest-first list into year buckets, preserving order. */
+function groupByYear(entries: readonly Entry[]): YearGroup[] {
+  const groups: YearGroup[] = [];
+  for (const entry of entries) {
+    const year = entry.page.date?.slice(0, 4) ?? 'Undated';
+    const current = groups.at(-1);
+    if (current?.year === year) {
+      current.entries.push(entry);
+    } else {
+      groups.push({ year, entries: [entry] });
+    }
+  }
+  return groups;
+}
+
+export function load() {
+  return {
+    groups: groupByYear(blogIndex(posts).map((page) => ({ page, minutes: readingTime(page) }))),
+    tagSlugFor: (tag: string) => tags.getTerm(tag.toLowerCase())?.slug ?? tag.toLowerCase(),
+  };
+}
+</script>
+
+<script setup lang="ts">
+const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+</script>
+
+<template>
+  <header class="mb-12">
+    <p class="eyebrow mb-4">Archive</p>
+    <h1 class="display text-4xl sm:text-5xl">Every post</h1>
+    <p class="mt-4 max-w-prose text-lg text-base-content/65">
+      {{ total }} {{ total === 1 ? 'essay' : 'essays' }}, newest first. Browse by topic from the
+      <a class="text-primary underline underline-offset-2" href="/tags">tags page</a>.
+    </p>
+    <hr class="rule mt-8" />
+  </header>
+
+  <p js-if="groups.length === 0" class="text-base-content/60">No posts yet.</p>
+  <div js-else class="space-y-16">
+    <section js-for="group in groups" :key="group.year" class="post-row">
+      <h2 class="display text-3xl text-base-content/30 sm:text-4xl">{{ group.year }}</h2>
+      <div class="space-y-7">
+        <PostCard
+          js-for="({ page, minutes }) in group.entries"
+          :key="page.slug"
+          :page="page"
+          :readingMinutes="minutes"
+          :tagSlugFor="tagSlugFor"
+        />
+      </div>
+    </section>
+  </div>
+</template>

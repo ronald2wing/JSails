@@ -1,0 +1,53 @@
+<!--
+  The about page: the single entry of the `about` collection.
+
+  The Markdown body is trusted producer HTML (authored in the repository and
+  rendered at build time), so `<Prose>` writes it with `js-html`: the
+  documented trust model of `@jsails/content`.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+import { readingTime } from '@jsails/content';
+
+/** Head metadata: the about page's title and excerpt when it has them. */
+export function generateMetadata(): PageMetadata {
+  const page = about.getEntry('about');
+  return {
+    title: page === undefined ? `About — ${site.title}` : `${page.title} — ${site.title}`,
+    description: page?.excerpt,
+    canonical: '/about',
+  };
+}
+
+export function load() {
+  const page = about.getEntry('about');
+  /** The about page, or `null` when the collection is empty. */
+  return { page: page ?? null, minutes: page ? readingTime(page) : 0 };
+}
+</script>
+
+<template>
+  <article js-if="page">
+    <header class="mb-10">
+      <p class="eyebrow mb-4">About</p>
+      <h1 class="display text-4xl sm:text-5xl">{{ page.title }}</h1>
+      <p
+        js-if="page.excerpt !== undefined && page.excerpt.length > 0"
+        class="mt-4 max-w-prose text-lg text-base-content/65"
+      >
+        {{ page.excerpt }}
+      </p>
+      <p class="tabular mt-5 text-xs text-base-content/45">{{ minutes }} min read</p>
+      <hr class="rule mt-8" />
+    </header>
+    <Prose :html="page.html" />
+  </article>
+  <template js-else>
+    <header class="mb-10">
+      <p class="eyebrow mb-4">About</p>
+      <h1 class="display text-4xl sm:text-5xl">About</h1>
+      <hr class="rule mt-8" />
+    </header>
+    <p class="text-base-content/60">No about page has been written yet.</p>
+  </template>
+</template>

@@ -1,0 +1,72 @@
+<!--
+  The load-more island: pure client state that pages through its seed.
+
+  It owns the page number, paginates the seed with `paginateArray`, and renders
+  the same pager and intersection markers a server component would. There is
+  no server, no database and no signed snapshot: the island is the whole
+  authority, so it works unchanged in a static export.
+
+  `useIslandDirectives` wires those markers: the pager's links call `page`,
+  and reaching the sentinel calls `loadMore` once. Advancing the page renders
+  again, which arms the observer for the sentinel at the bottom of the new
+  page.
+-->
+<script lang="ts">
+import { paginateArray } from 'jsails/api';
+
+import { intersectAttrs, pagerAttrs, useIslandDirectives } from '../app/application-client.js';
+import type { DemoEntry } from '../shared/load-more-seed.js';
+
+/** Entries per page. Six keeps the pager visible without a long scroll. */
+const PAGE_SIZE = 6;
+</script>
+
+<script setup lang="ts">
+import { useState } from 'preact/hooks';
+
+const { seed } = defineProps<{ seed: readonly DemoEntry[] }>();
+
+const [page, setPage] = useState(1);
+const paged = paginateArray(seed, { page, pageSize: PAGE_SIZE });
+const pager = pagerAttrs(paged, { action: 'page' });
+const totalPages = Math.max(1, Math.ceil(paged.count / paged.pageSize));
+
+const { ref } = useIslandDirectives<HTMLDivElement>({
+  handlers: {
+    loadMore: () => setPage((current) => current + 1),
+    page: ({ page: next }) => setPage(Number(next)),
+  },
+});
+</script>
+
+<template>
+  <div :ref="ref" class="space-y-6">
+    <ul class="space-y-4">
+      <li
+        js-for="entry in paged.results"
+        :key="entry.id"
+        class="post-row border-b border-base-300/60 pb-4 last:border-b-0 last:pb-0"
+      >
+        <div class="tabular pt-1 text-xs text-base-content/45">#{{ entry.id }}</div>
+        <div>
+          <h2 class="text-xl leading-snug sm:text-2xl">
+            <span class="post-title inline-block text-base-content">{{ entry.title }}</span>
+          </h2>
+        </div>
+      </li>
+    </ul>
+
+    <p class="tabular text-xs text-base-content/45">
+      Page {{ paged.page }} of {{ totalPages }} · {{ paged.count }} entries
+    </p>
+
+    <nav class="flex items-center gap-4 text-sm" aria-label="Pagination">
+      <a js-if="pager.previous !== null" class="tag-link" js-bind="pager.previous">Previous</a
+      ><a js-if="pager.next !== null" class="tag-link" js-bind="pager.next">Next</a>
+    </nav>
+
+    <div js-if="paged.next !== null" class="tag-link text-sm" js-bind="intersectAttrs('loadMore')">
+      Load more
+    </div>
+  </div>
+</template>

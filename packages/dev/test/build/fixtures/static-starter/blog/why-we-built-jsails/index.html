@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="alternate" type="application/rss+xml" title="The JSails Blog" href="/rss.xml"/><link rel="stylesheet" href="/assets/style-TZrNw7dA.css" data-turbo-track="reload"/><script type="module" src="/assets/app-DMVfvad7.js" data-turbo-track="reload" data-turbo-eval="false"></script><title>Why we built JSails — The JSails Blog</title>
+<meta name="description" content="JSails is a small, typed data layer plus a static-export pipeline — not another full-stack framework.">
+<meta property="og:title" content="Why we built JSails">
+<meta property="og:description" content="JSails is a small, typed data layer plus a static-export pipeline — not another full-stack framework.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:3000/blog/why-we-built-jsails">
+<meta property="og:site_name" content="The JSails Blog">
+<link rel="canonical" href="http://localhost:3000/blog/why-we-built-jsails"></head><body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased"><header class="sticky top-0 z-20 border-b border-base-300/70 bg-base-100/85 backdrop-blur-md"><div class="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-6 py-4"><a class="display text-xl text-base-content" href="/">The JSails Blog</a><nav class="flex items-center gap-4 text-sm" aria-label="Primary"><a class="text-base-content/60 transition-colors hover:text-primary" href="/">Home</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/blog">Archive</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/tags">Tags</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/categories">Categories</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/about">About</a></nav></div></header><main class="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:py-16"><article><header class="mb-10"><h1 class="display max-w-2xl text-4xl sm:text-5xl">Why we built JSails</h1><p class="tabular mt-5 text-xs text-base-content/45">January 12, 2026  ·  2 min read</p><ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1"><li><a class="tag-link" href="/tags/framework">#framework</a></li><li><a class="tag-link" href="/tags/ssg">#ssg</a></li><li><a class="tag-link" href="/tags/php">#php</a></li></ul><hr class="rule mt-8"/></header><div class="mb-10"><nav class="border-l-2 border-base-300 pl-5" aria-label="Table of contents"><p class="eyebrow mb-3">On this page</p><ul class="space-y-1.5 text-sm"><li><a class="text-base-content/65 transition-colors hover:text-primary" href="#the-problem-with-frameworks-that-do-everything">The problem with frameworks that do everything</a></li><li><a class="text-base-content/65 transition-colors hover:text-primary" href="#a-content-layer-that-fits">A content layer that fits</a></li><li><a class="text-base-content/65 transition-colors hover:text-primary" href="#what-comes-next">What comes next</a></li></ul></nav></div><div class="prose"><p>Every framework conversation starts with the same question: what do we actually
+need? For us the answer was narrow. We wanted a data layer we could reason about
+and a build that turns Markdown into a deployable site without a runtime server
+standing in the way.</p>
+<h2 id="the-problem-with-frameworks-that-do-everything">The problem with frameworks that do everything</h2>
+<p>A framework that ships its own ORM, router, template engine, auth stack, and
+queue is convenient right up until the moment you disagree with one of its
+choices. Then you are either fighting the framework or forking it.</p>
+<p>JSails takes the opposite path. It reuses maintained libraries where they are
+already good, and only fills the gaps that are genuinely ours:</p>
+<ul>
+<li><strong>TypeORM</strong> for the data layer instead of a bespoke ORM</li>
+<li><strong>Zod</strong> for runtime validation instead of hand-rolled guards</li>
+<li><strong>Preact</strong> for rendering instead of a custom VDOM</li>
+<li><strong>Hono</strong> for HTTP instead of a homegrown router</li>
+</ul>
+<p>That list is the whole philosophy. Everything else is glue.</p>
+<h2 id="a-content-layer-that-fits">A content layer that fits</h2>
+<p>The static blog you are reading right now is powered by <code>@jsails/content</code>. It
+discovers every Markdown file under a directory, validates frontmatter against a
+schema, and renders it once:</p>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { defineContentCollection } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@jsails/content'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> posts</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> defineContentCollection</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  dir: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'content/posts'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  schema: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">object</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ title: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), date: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span></code></pre><p>No database, no server, no plugin. The build reads the files and writes HTML.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>We are keeping the surface small on purpose. If a feature can live in a plugin,
+it lives in a plugin. If it can be a plain function, it is a plain function. The
+framework should disappear into your application, not stand in front of it.</p>
+</div><nav class="mt-16 grid gap-4 border-t border-base-300/70 pt-8 sm:grid-cols-2" aria-label="Post navigation"><a class="group rounded-box border border-base-300/70 p-5 transition-colors hover:border-primary/50" href="/blog/static-sites-with-typed-content"><span class="eyebrow">← Previous</span><span class="mt-2 block font-serif text-lg leading-snug text-base-content transition-colors group-hover:text-primary">Static sites with typed content</span></a><span></span></nav></article></main><footer class="mt-8 border-t border-base-300/70"><div class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-10 text-sm text-base-content/55 sm:flex-row sm:items-end sm:justify-between"><div class="space-y-1"><p class="display text-base text-base-content/80">The JSails Blog</p><p class="max-w-sm">Notes on building small, typed, static-first web software.</p></div><div class="flex items-center gap-4"><a class="tag-link" href="/rss.xml">RSS</a><a class="tag-link" href="/blog">Archive</a><a class="tag-link" href="/tags">Tags</a><a class="tag-link" href="/categories">Categories</a></div></div></footer></body></html>

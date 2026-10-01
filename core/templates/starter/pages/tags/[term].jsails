@@ -1,0 +1,61 @@
+<!--
+  One tag: `getStaticPaths()` names every tag slug, and `load` resolves
+  the term and its posts. An unknown term renders an empty state: defensive
+  only, since the static export renders the terms it was given.
+-->
+<script lang="ts">
+import type { RequestContext } from 'jsails';
+import type { PageMetadata } from 'jsails/seo';
+import { readingTime } from '@jsails/content';
+
+/** Static export renders every taxonomy term slug. */
+export function getStaticPaths() {
+  return tags.getStaticPaths();
+}
+
+/** Head metadata for one tag: its term label, or a generic title. */
+export function generateMetadata(context: RequestContext): PageMetadata {
+  const term = tags.getTerm(context.params.term);
+  return {
+    title: term === undefined ? `Tags — ${site.title}` : `${term.term} — ${site.title}`,
+    canonical: `/tags/${context.params.term}`,
+  };
+}
+
+export function load(context: RequestContext) {
+  const resolved = tags.getTerm(context.params.term);
+  return {
+    /** The raw tag label, or `unknown` when the term is not one. */
+    label: resolved?.term ?? 'unknown',
+    entries: (resolved?.pages ?? []).map((page) => ({ page, minutes: readingTime(page) })),
+  };
+}
+</script>
+
+<template>
+  <header class="mb-12">
+    <p class="eyebrow mb-4">Tagged</p>
+    <h1 class="display text-4xl sm:text-5xl">{{ label }}</h1>
+    <p class="tabular mt-4 text-sm text-base-content/50">
+      {{ entries.length }} {{ entries.length === 1 ? 'post' : 'posts' }}
+    </p>
+    <hr class="rule mt-8" />
+  </header>
+
+  <p js-if="entries.length === 0" class="text-base-content/60">
+    No posts with this tag.
+    <a class="text-primary underline underline-offset-2" href="/tags">See all tags</a>
+  </p>
+  <section js-else class="space-y-7">
+    <PostCard
+      js-for="({ page, minutes }) in entries"
+      :key="page.slug"
+      :page="page"
+      :readingMinutes="minutes"
+    />
+  </section>
+
+  <p class="mt-14">
+    <a class="tag-link text-sm" href="/tags">&larr; All tags</a>
+  </p>
+</template>

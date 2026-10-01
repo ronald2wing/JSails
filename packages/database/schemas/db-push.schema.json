@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jsails.org/schemas/db-push-1.json",
+  "title": "jsails db:push --json",
+  "description": "The report of a schema push of the @jsails/database data layer: what applied, what waits and why, and the data migrations. format names the version of this shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "dialect",
+    "phases",
+    "complete",
+    "serving",
+    "owners",
+    "applied",
+    "deferred",
+    "dataMigrations",
+    "orphaned",
+    "unmanaged"
+  ],
+  "properties": {
+    "format": {
+      "const": "jsails.db-push/1"
+    },
+    "dialect": {
+      "enum": ["postgres", "mariadb", "sqlite"]
+    },
+    "phases": {
+      "description": "all, or release: expand, online and data migrations, with every contract operation held back.",
+      "enum": ["all", "release"]
+    },
+    "complete": {
+      "description": "Nothing waits: the database holds the declared schema.",
+      "type": "boolean"
+    },
+    "serving": {
+      "description": "Nothing but contract work waits: the declared code can serve.",
+      "type": "boolean"
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner", "complete", "serving"],
+        "properties": {
+          "owner": {
+            "$ref": "#/$defs/name"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "serving": {
+            "type": "boolean"
+          },
+          "digest": {
+            "$ref": "#/$defs/schemaDigest"
+          }
+        }
+      }
+    },
+    "applied": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operation"
+      }
+    },
+    "deferred": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/deferredOperation"
+      }
+    },
+    "dataMigrations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ran", "baselined", "pending"],
+      "properties": {
+        "ran": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["owner", "name", "durationMs"],
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/name"
+              },
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "baselined": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/migration"
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/migration"
+          }
+        }
+      }
+    },
+    "orphaned": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/orphaned"
+      }
+    },
+    "unmanaged": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/name"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "schemaDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "owner",
+        "kind",
+        "table",
+        "phase",
+        "classification",
+        "summary",
+        "statements",
+        "dependsOn",
+        "appliesWith"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "owner": {
+          "$ref": "#/$defs/name"
+        },
+        "kind": {
+          "enum": [
+            "create_table",
+            "drop_table",
+            "drop_orphaned_table",
+            "adopt_table",
+            "forget_table",
+            "add_column",
+            "drop_column",
+            "alter_column",
+            "relax_column",
+            "set_not_null",
+            "create_index",
+            "drop_index",
+            "add_foreign_key",
+            "validate_foreign_key",
+            "drop_foreign_key",
+            "set_primary_key",
+            "rebuild_table"
+          ]
+        },
+        "table": {
+          "$ref": "#/$defs/name"
+        },
+        "phase": {
+          "enum": ["expand", "online", "contract"]
+        },
+        "classification": {
+          "enum": ["safe", "blocking", "destructive"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "appliesWith": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "deferredOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "owner",
+        "kind",
+        "table",
+        "phase",
+        "classification",
+        "summary",
+        "statements",
+        "dependsOn",
+        "appliesWith",
+        "reason"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "owner": {
+          "$ref": "#/$defs/name"
+        },
+        "kind": {
+          "enum": [
+            "create_table",
+            "drop_table",
+            "drop_orphaned_table",
+            "adopt_table",
+            "forget_table",
+            "add_column",
+            "drop_column",
+            "alter_column",
+            "relax_column",
+            "set_not_null",
+            "create_index",
+            "drop_index",
+            "add_foreign_key",
+            "validate_foreign_key",
+            "drop_foreign_key",
+            "set_primary_key",
+            "rebuild_table"
+          ]
+        },
+        "table": {
+          "$ref": "#/$defs/name"
+        },
+        "phase": {
+          "enum": ["expand", "online", "contract"]
+        },
+        "classification": {
+          "enum": ["safe", "blocking", "destructive"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "appliesWith": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "reason": {
+          "enum": ["approval", "dependency", "phase", "not_permitted", "online_unsupported"]
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "name"],
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/name"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "orphaned": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "owner"],
+      "properties": {
+        "table": {
+          "$ref": "#/$defs/name"
+        },
+        "owner": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    }
+  }
+}

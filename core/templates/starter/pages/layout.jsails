@@ -1,0 +1,84 @@
+<!--
+  The document shell of every page: the `<head>` with the client bundle's
+  content-hashed files and the RSS link, the top navigation, the page in
+  `<main>`, and the footer.
+
+  `<title>` and `<meta name="description">` are not written here: the SEO layer
+  adds them from each page's `metadata` or `generateMetadata`, merged over the
+  app's `seo.defaults`, and a second `<title>` here would win over the page's.
+
+  No `data-theme` is pinned on `<html>`: the daisyUI themes in `ui/styles.css`
+  follow the reader's `prefers-color-scheme`, and a theme toggle can set the
+  attribute without touching this file.
+
+  The bundle comes from `context.clientAssets()`, which serve and the static
+  export both answer; `<ClientAssetTags>` writes its stylesheet and module
+  script tags with the markers Turbo Drive reads, so a deploy that changes a
+  file reloads the page and the entry script runs once. Links are ordinary
+  `<a href>`: the browser client owns navigation.
+-->
+<script lang="ts">
+import { ClientAssetTags } from 'jsails/view';
+
+/** Top-level navigation, in reading order. */
+const NAV_LINKS: readonly { readonly href: string; readonly label: string }[] = [
+  { href: '/', label: 'Home' },
+  { href: '/blog', label: 'Archive' },
+  { href: '/tags', label: 'Tags' },
+  { href: '/categories', label: 'Categories' },
+  { href: '/about', label: 'About' },
+];
+
+/** The footer's links. */
+const FOOTER_LINKS: readonly { readonly href: string; readonly label: string }[] = [
+  { href: '/rss.xml', label: 'RSS' },
+  { href: '/blog', label: 'Archive' },
+  { href: '/tags', label: 'Tags' },
+  { href: '/categories', label: 'Categories' },
+];
+</script>
+
+<template>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <link rel="alternate" type="application/rss+xml" :title="site.title" href="/rss.xml" />
+      <ClientAssetTags :assets="context.clientAssets?.()" />
+    </head>
+    <body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased">
+      <header class="sticky top-0 z-20 border-b border-base-300/70 bg-base-100/85 backdrop-blur-md">
+        <div class="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-6 py-4">
+          <a class="display text-xl text-base-content" href="/">{{ site.title }}</a>
+          <nav class="flex items-center gap-4 text-sm" aria-label="Primary">
+            <a
+              js-for="link in NAV_LINKS"
+              :key="link.href"
+              class="text-base-content/60 transition-colors hover:text-primary"
+              :href="link.href"
+              >{{ link.label }}</a
+            >
+          </nav>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:py-16"><slot /></main>
+
+      <footer class="mt-8 border-t border-base-300/70">
+        <div
+          class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-10 text-sm text-base-content/55 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div class="space-y-1">
+            <p class="display text-base text-base-content/80">{{ site.title }}</p>
+            <p class="max-w-sm">{{ site.description }}</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <a js-for="link in FOOTER_LINKS" :key="link.href" class="tag-link" :href="link.href">{{
+              link.label
+            }}</a>
+          </div>
+        </div>
+      </footer>
+    </body>
+  </html>
+</template>

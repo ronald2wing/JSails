@@ -1,0 +1,93 @@
+<!--
+  The home page: a typographic hero, one featured post, and the recent list.
+
+  `blogIndex(posts)` sorts the posts newest-first and drops drafts. `posts`,
+  `tags` and `site` are bare names (from `server/content.ts` and
+  `shared/site.ts`), so they need no import and share the one discovery pass
+  with every other page. `@jsails/content` is server-only, and a page never
+  reaches the browser bundle.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+import { blogIndex, readingTime } from '@jsails/content';
+
+/** Head metadata for the home page. */
+export const metadata: PageMetadata = {
+  title: site.title,
+  description: site.description,
+  canonical: '/',
+};
+
+export function load() {
+  const newest = blogIndex(posts, { limit: 10 });
+  return {
+    /** Newest posts, paired with their derived reading time. */
+    entries: newest.map((page) => ({ page, minutes: readingTime(page) })),
+    /** Tag term slug lookup, so a card's badges link to the right term page. */
+    tagSlugFor: (tag: string) => tags.getTerm(tag.toLowerCase())?.slug ?? tag.toLowerCase(),
+  };
+}
+</script>
+
+<script setup lang="ts">
+const featured = entries.at(0);
+const recent = entries.slice(1);
+const featuredMeta =
+  featured === undefined
+    ? ''
+    : [formatDate(featured.page.date), `${featured.minutes} min read`]
+        .filter((part): part is string => typeof part === 'string' && part.length > 0)
+        .join('  ·  ');
+</script>
+
+<template>
+  <section class="mb-14">
+    <p class="eyebrow mb-5">Essays on small, typed software</p>
+    <h1 class="display max-w-2xl text-5xl sm:text-6xl">{{ site.title }}</h1>
+    <p class="mt-6 max-w-prose text-lg text-base-content/65">{{ site.description }}</p>
+    <hr class="rule mt-10" />
+  </section>
+
+  <p js-if="featured === undefined" class="text-base-content/60">No posts yet.</p>
+  <section js-else class="mb-16">
+    <p class="eyebrow mb-4">Latest</p>
+    <article>
+      <h2 class="display max-w-2xl text-3xl sm:text-4xl">
+        <a
+          class="post-title inline-block text-base-content"
+          :href="`/blog/${featured.page.slug}`"
+          >{{ featured.page.title }}</a
+        >
+      </h2>
+      <p class="tabular mt-4 text-xs text-base-content/45">{{ featuredMeta }}</p>
+      <p
+        js-if="featured.page.excerpt !== undefined && featured.page.excerpt.length > 0"
+        class="mt-4 max-w-prose text-lg text-base-content/75"
+      >
+        {{ featured.page.excerpt }}
+      </p>
+      <ul js-if="featured.page.tags.length > 0" class="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+        <li js-for="tag in featured.page.tags" :key="tag">
+          <TagBadge :tag="tag" :slug="tagSlugFor(tag)" />
+        </li>
+      </ul>
+    </article>
+  </section>
+
+  <section js-if="recent.length > 0">
+    <p class="eyebrow mb-6">More posts</p>
+    <div class="space-y-7">
+      <PostCard
+        js-for="({ page, minutes }) in recent"
+        :key="page.slug"
+        :page="page"
+        :readingMinutes="minutes"
+        :tagSlugFor="tagSlugFor"
+      />
+    </div>
+  </section>
+
+  <p class="mt-14">
+    <a class="tag-link text-sm" href="/blog">Browse the full archive &rarr;</a>
+  </p>
+</template>

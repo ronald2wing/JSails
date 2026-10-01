@@ -1,0 +1,30 @@
+{
+  "node": "v26.13.1",
+  "rolldown": "1.3.4",
+  "fixtures": {
+    "island-model": {
+      "initial": 29202,
+      "lazy": 25071
+    },
+    "island": {
+      "initial": 25218,
+      "lazy": 25071
+    },
+    "live-client": {
+      "initial": 42027,
+      "lazy": 25071
+    },
+    "rich-text-island": {
+      "initial": 28246,
+      "lazy": 135534
+    },
+    "support": {
+      "initial": 38752,
+      "lazy": 0
+    },
+    "view": {
+      "initial": 9090,
+      "lazy": 0
+    }
+  }
+}

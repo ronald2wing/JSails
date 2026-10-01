@@ -1,0 +1,24 @@
+{
+  "name": "jsails-cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "jsails sync",
+    "build": "jsails build",
+    "typecheck": "jsails typecheck",
+    "check": "npm run build && npm run typecheck",
+    "console": "jsails console"
+  },
+  "dependencies": {
+    "jsails": "__JSAILS_DEPENDENCY__"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

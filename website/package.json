@@ -1,0 +1,34 @@
+{
+  "name": "jsails-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node node_modules/jsails/dist/src/cli/bin.cjs build --config jsails.app.js && pagefind --site out",
+    "typecheck": "node node_modules/jsails/dist/src/cli/bin.cjs typecheck",
+    "check": "node ../scripts/budgeted.mjs --label website:check --mb 700 --cpu 2 -- npm run check:all",
+    "check:all": "npm run build && npm run typecheck && npm run check:docs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "freeze:version": "node scripts/freeze-version.mjs",
+    "serve": "node node_modules/jsails/dist/src/cli/bin.cjs serve --config jsails.app.js",
+    "dev": "node node_modules/jsails/dist/src/cli/bin.cjs dev"
+  },
+  "dependencies": {
+    "@jsails/content": "file:../packages/content",
+    "jsails": "file:../core",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@jsails/dev": "file:../packages/dev",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "daisyui": "^5.8.3",
+    "pagefind": "^1.6.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

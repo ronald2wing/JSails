@@ -1,0 +1,22 @@
+<!--
+  A quiet tag link pointing at one tag's term page.
+
+  Rendered as monospace text rather than a filled chip, so a row of tags reads
+  as metadata, not buttons. The optional count is set in a lighter tone.
+-->
+<script setup lang="ts">
+defineProps<{
+  /** The raw tag label. */
+  tag: string;
+  /** URL-safe slug used in the `/tags/<slug>` link. */
+  slug: string;
+  /** Optional count shown alongside the label. */
+  count?: number;
+}>();
+</script>
+
+<template>
+  <a class="tag-link" :href="`/tags/${slug}`"
+    >#{{ tag }}<span js-if="count !== undefined" class="ml-1 opacity-50">{{ count }}</span></a
+  >
+</template>

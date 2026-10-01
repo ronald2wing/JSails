@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"],
+    "rootDirs": [".", ".jsails/sfc"],
+    "allowArbitraryExtensions": true
+  },
+  "include": [
+    ".jsails/autoload.client.d.ts",
+    ".jsails/sfc/islands/**/*.tsx",
+    ".jsails/sfc/ui/**/*.tsx",
+    "client/**/*.ts",
+    "client/**/*.tsx",
+    "ui/**/*.ts",
+    "ui/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "dist", "public", "out"]
+}

@@ -1,0 +1,197 @@
+{
+  "description": "Views written in TSX or h() calls that a package converts to .jsails (SFC-12). The views that stay code are the permanent list in scripts/gates/sfc-default.mjs, with their reasons; every entry here names the package that converts it and is removed with that conversion.",
+  "kind": "gate",
+  "gate": "sfc-default",
+  "entries": [
+    {
+      "id": "core/templates/starter-web/components/load-more-feed.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/components/task-list.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/about.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/blog/[slug].tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/dashboard.tsx.template",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/device.tsx.template",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/index.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/live.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/load-more.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/login.tsx.template",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/register.tsx.template",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/pages/tasks.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/counter.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/dialog.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/field.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/layout.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/live-posts.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "core/templates/starter-web/ui/register-form.tsx",
+      "reason": "The web presets' views are TSX until SFC-16 converts them (sfc-plan §6.2): pages and views to .jsails, the live components with <template static>, the counter, live-posts and register-form views to islands.",
+      "fixedBy": "SFC-16"
+    },
+    {
+      "id": "packages/admin/src/document.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/admin/src/global-search.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/admin/src/jobs-dashboard.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/admin/src/notices.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/blog/src/admin/menus-page.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/blog/src/admin/revisions-page.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/blog/src/admin/themes-page.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/config/src/admin/page.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/editor/src/server/field.tsx",
+      "reason": "The rich-text field's server markup is a fixed template over its props, not a descriptor-driven renderer; SFC-18 converts it with the other package views (not in sfc-plan §6.5, which predates the CNT-14 field split).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/flags/src/admin/page.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/mail/src/preview.tsx",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "packages/media/src/admin/render.ts",
+      "reason": "A package view written with h() or TSX; SFC-18 converts it to .jsails after SEC-16 (sfc-plan §6.5).",
+      "fixedBy": "SFC-18"
+    },
+    {
+      "id": "website/client/islands/theme.tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/blog/[slug].tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/blog/index.tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/docs/[slug].tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/docs/[version]/[slug].tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/docs/index.tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/index.tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    },
+    {
+      "id": "website/pages/layout.tsx",
+      "reason": "The docs site's pages, layout and theme island are TSX until SFC-13 converts them to .jsails (sfc-plan §6.3).",
+      "fixedBy": "SFC-13"
+    }
+  ]
+}

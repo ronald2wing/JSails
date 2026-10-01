@@ -1,0 +1,66 @@
+<!--
+  The tag cloud: every tag of the shared taxonomy, the most common first with
+  alphabetical tiebreaking (`tagIndex(tags)`).
+
+  The cloud is weighted: each term's font size scales with its post count, so
+  the most-used topics read as the largest words. The scale is normalized
+  between the smallest and largest counts of the set, so a small blog still
+  shows visible contrast.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+import { tagIndex } from '@jsails/content';
+
+/** Head metadata for the tag cloud. */
+export const metadata: PageMetadata = {
+  title: `Tags — ${site.title}`,
+  canonical: '/tags',
+};
+
+export function load() {
+  return { terms: tagIndex(tags).map(({ term, slug, count }) => ({ term, slug, count })) };
+}
+
+/**
+ * Map a count to a font size in rem, normalized across the set. A single-term
+ * set (or a flat distribution) collapses to the middle size, so the cloud never
+ * renders one giant word against a wall of tiny ones.
+ */
+function weightFor(count: number, min: number, max: number): number {
+  if (max <= min) return 1.5;
+  const ratio = (count - min) / (max - min);
+  return 1.1 + ratio * 1.4;
+}
+</script>
+
+<script setup lang="ts">
+const counts = terms.map((term) => term.count);
+const min = counts.length > 0 ? Math.min(...counts) : 0;
+const max = counts.length > 0 ? Math.max(...counts) : 0;
+</script>
+
+<template>
+  <header class="mb-12">
+    <p class="eyebrow mb-4">Topics</p>
+    <h1 class="display text-4xl sm:text-5xl">Tags</h1>
+    <p class="mt-4 max-w-prose text-lg text-base-content/65">
+      Every topic covered on the blog. Larger words appear in more posts.
+    </p>
+    <hr class="rule mt-8" />
+  </header>
+
+  <p js-if="terms.length === 0" class="text-base-content/60">No tags yet.</p>
+  <ul js-else class="flex flex-wrap items-baseline gap-x-6 gap-y-4">
+    <li js-for="({ term, slug, count }) in terms" :key="slug">
+      <a
+        class="font-serif leading-none text-base-content/70 transition-colors hover:text-primary"
+        :href="`/tags/${slug}`"
+        :style="{ fontSize: `${weightFor(count, min, max)}rem` }"
+        >{{ term
+        }}<span class="tabular ml-1.5 align-super text-xs text-base-content/40">{{
+          count
+        }}</span></a
+      >
+    </li>
+  </ul>
+</template>

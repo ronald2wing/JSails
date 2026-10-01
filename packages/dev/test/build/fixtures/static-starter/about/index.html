@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="alternate" type="application/rss+xml" title="The JSails Blog" href="/rss.xml"/><link rel="stylesheet" href="/assets/style-TZrNw7dA.css" data-turbo-track="reload"/><script type="module" src="/assets/app-DMVfvad7.js" data-turbo-track="reload" data-turbo-eval="false"></script><title>About — The JSails Blog</title>
+<meta name="description" content="This is a static blog built on the @jsails/content layer. The whole site is rendered to HTML at build time — there is no server, no database, and no backend actions at runtime.">
+<meta property="og:url" content="http://localhost:3000/about">
+<meta property="og:site_name" content="The JSails Blog">
+<link rel="canonical" href="http://localhost:3000/about"></head><body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased"><header class="sticky top-0 z-20 border-b border-base-300/70 bg-base-100/85 backdrop-blur-md"><div class="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-6 py-4"><a class="display text-xl text-base-content" href="/">The JSails Blog</a><nav class="flex items-center gap-4 text-sm" aria-label="Primary"><a class="text-base-content/60 transition-colors hover:text-primary" href="/">Home</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/blog">Archive</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/tags">Tags</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/categories">Categories</a><a class="text-base-content/60 transition-colors hover:text-primary" href="/about">About</a></nav></div></header><main class="mx-auto w-full max-w-3xl flex-1 px-6 py-12 sm:py-16"><article><header class="mb-10"><p class="eyebrow mb-4">About</p><h1 class="display text-4xl sm:text-5xl">About</h1><p class="mt-4 max-w-prose text-lg text-base-content/65">This is a static blog built on the @jsails/content layer. The whole site is rendered to HTML at build time — there is no server, no database, and no backend actions at runtime.</p><p class="tabular mt-5 text-xs text-base-content/45">1 min read</p><hr class="rule mt-8"/></header><div class="prose"><p>This is a static blog built on the <code>@jsails/content</code> layer. The whole site is
+rendered to HTML at build time — there is no server, no database, and no backend
+actions at runtime.</p>
+<p>The pages you can browse are <code>.jsails</code> components under <code>pages/</code>. The post
+you are reading, the tag index, and the home page all share one discovery pass
+over the Markdown files in <code>content/posts/</code>, so adding a new post is a matter of
+dropping in a file.</p>
+<h2 id="how-it-is-put-together">How it is put together</h2>
+<ul>
+<li><strong>Content</strong> lives in <code>content/</code> as Markdown with typed frontmatter.</li>
+<li><strong>The collection and taxonomy</strong> are defined once in <code>server/content.ts</code>, and
+every page names them without an import.</li>
+<li><strong>Rendering</strong> is <code>.jsails</code> components, compiled to Preact and written out by
+the framework's static export.</li>
+<li><strong>The feed</strong> (<code>rss.xml</code>), sitemap, and <code>robots.txt</code> are written by a
+post-build script from the same collection.</li>
+</ul>
+<p>To add a post, create a Markdown file with a <code>title</code> and a <code>date</code>, then rebuild.
+The home page, archive, tag pages, feed, and sitemap all pick it up.</p>
+</div></article></main><footer class="mt-8 border-t border-base-300/70"><div class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-10 text-sm text-base-content/55 sm:flex-row sm:items-end sm:justify-between"><div class="space-y-1"><p class="display text-base text-base-content/80">The JSails Blog</p><p class="max-w-sm">Notes on building small, typed, static-first web software.</p></div><div class="flex items-center gap-4"><a class="tag-link" href="/rss.xml">RSS</a><a class="tag-link" href="/blog">Archive</a><a class="tag-link" href="/tags">Tags</a><a class="tag-link" href="/categories">Categories</a></div></div></footer></body></html>

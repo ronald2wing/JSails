@@ -1,0 +1,45 @@
+<!--
+  The category index: every category of the shared taxonomy, in its configured
+  order (weight, defaulting to `page.order`, then alphabetical). Unlike the tag
+  cloud, it keeps the taxonomy's own term order, so the page reflects how the
+  content config ordered the categories.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+
+/** Head metadata for the category index. */
+export const metadata: PageMetadata = {
+  title: `Categories — ${site.title}`,
+  canonical: '/categories',
+};
+
+export function load() {
+  return { terms: categories.terms.map(({ term, slug, count }) => ({ term, slug, count })) };
+}
+</script>
+
+<template>
+  <header class="mb-12">
+    <p class="eyebrow mb-4">Topics</p>
+    <h1 class="display text-4xl sm:text-5xl">Categories</h1>
+    <p class="mt-4 max-w-prose text-lg text-base-content/65">Broad themes that group the essays.</p>
+    <hr class="rule mt-8" />
+  </header>
+
+  <p js-if="terms.length === 0" class="text-base-content/60">No categories yet.</p>
+  <ul js-else class="divide-y divide-base-300">
+    <li
+      js-for="({ term, slug, count }) in terms"
+      :key="slug"
+      class="flex items-baseline justify-between gap-4 py-4"
+    >
+      <a
+        class="font-serif text-lg text-base-content/85 transition-colors hover:text-primary"
+        :href="`/categories/${slug}`"
+        >{{ term }}</a
+      ><span class="tabular text-sm text-base-content/40"
+        >{{ count }} {{ count === 1 ? 'post' : 'posts' }}</span
+      >
+    </li>
+  </ul>
+</template>

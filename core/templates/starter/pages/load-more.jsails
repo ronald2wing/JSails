@@ -1,0 +1,25 @@
+<!--
+  The load-more demo: the `load-more` island, mounted by its tag.
+
+  The island is pure client state: no `load`, no server, no database. The
+  page renders it on the server with its seed, and the browser hydrates that
+  markup from the same props, so the static export ships usable markup before
+  any script runs.
+-->
+<script lang="ts">
+import type { PageMetadata } from 'jsails/seo';
+
+/** Head metadata for the demo page. */
+export const metadata: PageMetadata = {
+  title: `Load more — ${site.title}`,
+  description: 'A pure client island that paginates an inline seed with the unified pager recipe.',
+  canonical: '/load-more',
+};
+</script>
+
+<template>
+  <PageHeader
+    title="Load more"
+    description="A pure client island: no server, no database. It paginates an inline seed with the same pager and intersection markers a server component uses."
+  /><LoadMore :seed="LOAD_MORE_SEED" />
+</template>

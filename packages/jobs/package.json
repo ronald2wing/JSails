@@ -1,0 +1,181 @@
+{
+  "name": "@jsails/jobs",
+  "version": "1.0.0",
+  "description": "Background jobs for JSails: the jobs plugin, typed job definitions, declared queues, schedules, chains and batches, the in-memory and Valkey transports, the worker runtime, the work and queue commands, and test fakes.",
+  "license": "MIT",
+  "author": "Ronald Wong <ronald2wing@gmail.com>",
+  "homepage": "https://jsails.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ronald2wing/JSails.git",
+    "directory": "packages/jobs"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./testing": {
+      "types": "./dist/src/testing/index.d.ts",
+      "default": "./dist/src/testing/index.js"
+    },
+    "./valkey": {
+      "types": "./dist/src/valkey/index.d.ts",
+      "default": "./dist/src/valkey/index.js"
+    },
+    "./commands/queue-dispatch": {
+      "types": "./dist/src/commands/queue-dispatch.d.ts",
+      "default": "./dist/src/commands/queue-dispatch.js"
+    },
+    "./commands/queue-failed": {
+      "types": "./dist/src/commands/queue-failed.d.ts",
+      "default": "./dist/src/commands/queue-failed.js"
+    },
+    "./commands/queue-forget": {
+      "types": "./dist/src/commands/queue-forget.d.ts",
+      "default": "./dist/src/commands/queue-forget.js"
+    },
+    "./commands/queue-prune": {
+      "types": "./dist/src/commands/queue-prune.d.ts",
+      "default": "./dist/src/commands/queue-prune.js"
+    },
+    "./commands/queue-retry": {
+      "types": "./dist/src/commands/queue-retry.d.ts",
+      "default": "./dist/src/commands/queue-retry.js"
+    },
+    "./commands/schedules": {
+      "types": "./dist/src/commands/schedules.d.ts",
+      "default": "./dist/src/commands/schedules.js"
+    },
+    "./commands/schedules-pause": {
+      "types": "./dist/src/commands/schedules-pause.d.ts",
+      "default": "./dist/src/commands/schedules-pause.js"
+    },
+    "./commands/schedules-reconcile": {
+      "types": "./dist/src/commands/schedules-reconcile.d.ts",
+      "default": "./dist/src/commands/schedules-reconcile.js"
+    },
+    "./commands/schedules-resume": {
+      "types": "./dist/src/commands/schedules-resume.d.ts",
+      "default": "./dist/src/commands/schedules-resume.js"
+    },
+    "./commands/work": {
+      "types": "./dist/src/commands/work.d.ts",
+      "default": "./dist/src/commands/work.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/test",
+    "!dist/.tsbuildinfo",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.json",
+    "build:clean": "npm run clean && npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node ../../scripts/run-tests.mjs",
+    "test:watch": "node ../../scripts/run-tests.mjs --watch"
+  },
+  "peerDependencies": {
+    "bullmq": "^6.4.0",
+    "jsails": "1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "bullmq": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@jsails/cache": "^1.0.0",
+    "bullmq": "^6.7.12",
+    "jsails": "1.0.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/ronald2wing/JSails/issues"
+  },
+  "jsails": {
+    "manifestVersion": 1,
+    "id": "jsails-jobs",
+    "version": "1.0.0",
+    "name": "Jobs",
+    "summary": "Background jobs: typed definitions, queues, schedules, chains and batches, in memory or on Valkey.",
+    "publisher": "jsails",
+    "jsailsCompat": "^1.0.0",
+    "apiTier": "stable",
+    "permissions": [
+      "services.provide",
+      "env.read:VALKEY_URL"
+    ],
+    "env": [
+      {
+        "name": "VALKEY_URL",
+        "kind": "url",
+        "description": "The Valkey server the jobs use outside development and test when no valkey plugin provides one."
+      }
+    ],
+    "commands": [
+      {
+        "name": "queue:dispatch",
+        "summary": "Enqueue one job by name",
+        "module": "@jsails/jobs/commands/queue-dispatch"
+      },
+      {
+        "name": "queue:failed",
+        "summary": "List the failed jobs the transport keeps",
+        "module": "@jsails/jobs/commands/queue-failed"
+      },
+      {
+        "name": "queue:forget",
+        "summary": "Delete failed jobs",
+        "module": "@jsails/jobs/commands/queue-forget"
+      },
+      {
+        "name": "queue:prune",
+        "summary": "Delete failed jobs older than a duration",
+        "module": "@jsails/jobs/commands/queue-prune"
+      },
+      {
+        "name": "queue:retry",
+        "summary": "Retry failed jobs under their ids",
+        "module": "@jsails/jobs/commands/queue-retry"
+      },
+      {
+        "name": "schedules",
+        "summary": "List the stored schedules",
+        "module": "@jsails/jobs/commands/schedules"
+      },
+      {
+        "name": "schedules:pause",
+        "summary": "Pause stored schedules",
+        "module": "@jsails/jobs/commands/schedules-pause"
+      },
+      {
+        "name": "schedules:reconcile",
+        "summary": "Make the stored schedules the declared ones",
+        "module": "@jsails/jobs/commands/schedules-reconcile"
+      },
+      {
+        "name": "schedules:resume",
+        "summary": "Resume paused schedules",
+        "module": "@jsails/jobs/commands/schedules-resume"
+      },
+      {
+        "name": "work",
+        "summary": "Run the worker role until SIGINT/SIGTERM",
+        "module": "@jsails/jobs/commands/work"
+      }
+    ],
+    "entry": "@jsails/jobs"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "platform": "linux-x64-glibc",
+  "workspaces": {
+    "@jsails/admin": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/ai": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/auth": {
+      "packages": 179,
+      "bytes": 151114450
+    },
+    "@jsails/blog": {
+      "packages": 211,
+      "bytes": 160890038
+    },
+    "@jsails/cache": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/config": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/content": {
+      "packages": 210,
+      "bytes": 158697682
+    },
+    "@jsails/database": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/dev": {
+      "packages": 166,
+      "bytes": 164908338
+    },
+    "@jsails/diagnostics": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/editor": {
+      "packages": 170,
+      "bytes": 143657443
+    },
+    "@jsails/filesystem": {
+      "packages": 184,
+      "bytes": 149920160
+    },
+    "@jsails/flags": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/inertia": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/jamal": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/jobs": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/live": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/logging": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/mail": {
+      "packages": 159,
+      "bytes": 143124428
+    },
+    "@jsails/marketplace": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/mcp": {
+      "packages": 169,
+      "bytes": 149174537
+    },
+    "@jsails/media": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/notifications": {
+      "packages": 159,
+      "bytes": 143124428
+    },
+    "@jsails/resources": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/tenancy": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/theme": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "@jsails/webhook": {
+      "packages": 158,
+      "bytes": 141300883
+    },
+    "jsails": {
+      "packages": 158,
+      "bytes": 141300883
+    }
+  },
+  "presets": {}
+}

@@ -1,0 +1,121 @@
+<!--
+  A post: `getStaticPaths()` names every non-draft slug, and `load` resolves
+  the post, its previous and next posts, and its reading time. A slug no post
+  has renders `<PostNotFound>`: defensive only, since the static export
+  renders the slugs it was given.
+
+  The Markdown body is trusted producer HTML (authored in the repository and
+  rendered by the build, never request input), so `<Prose>` writes it with
+  `js-html`: the documented trust model of `@jsails/content`.
+-->
+<script lang="ts">
+import type { RequestContext } from 'jsails';
+import type { PageMetadata } from 'jsails/seo';
+import { createMarkdownStaticPaths, readingTime } from '@jsails/content';
+
+/** Static export renders every non-draft post slug. */
+export function getStaticPaths() {
+  return createMarkdownStaticPaths(posts);
+}
+
+/** Head metadata for a post: title, description, canonical and Open Graph. */
+export function generateMetadata(context: RequestContext): PageMetadata {
+  const page = posts.getEntry(context.params.slug);
+  if (page === undefined) {
+    return { title: `Post not found — ${site.title}`, robots: 'noindex' };
+  }
+  return {
+    title: `${page.title} — ${site.title}`,
+    description: page.excerpt,
+    canonical: `/blog/${page.slug}`,
+    openGraph: {
+      type: 'article',
+      title: page.title,
+      description: page.excerpt,
+    },
+  };
+}
+
+/** A neighbouring post: its slug, and the title its card shows. */
+interface Neighbour {
+  readonly slug: string;
+  readonly title: string;
+}
+
+/** Resolve a neighbour slug to a titled card, or `undefined` when there is none. */
+function neighbour(slug: string | null | undefined): Neighbour | undefined {
+  if (slug === null || slug === undefined) return undefined;
+  return { slug, title: posts.getEntry(slug)?.title ?? slug };
+}
+
+export function load(context: RequestContext) {
+  const page = posts.getEntry(context.params.slug);
+  if (page === undefined) {
+    return { page: null, prev: undefined, next: undefined, minutes: 0 };
+  }
+  const prevNext = posts.prevNext(page.slug);
+  return {
+    page,
+    prev: neighbour(prevNext?.prev),
+    next: neighbour(prevNext?.next),
+    minutes: readingTime(page),
+  };
+}
+</script>
+
+<script setup lang="ts">
+const meta = page
+  ? [formatDate(page.date), `${minutes} min read`]
+      .filter((part): part is string => typeof part === 'string' && part.length > 0)
+      .join('  ·  ')
+  : '';
+</script>
+
+<template>
+  <article js-if="page">
+    <header class="mb-10">
+      <h1 class="display max-w-2xl text-4xl sm:text-5xl">{{ page.title }}</h1>
+      <p class="tabular mt-5 text-xs text-base-content/45">{{ meta }}</p>
+      <ul js-if="page.tags.length > 0" class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+        <li js-for="tag in page.tags" :key="tag">
+          <TagBadge :tag="tag" :slug="tags.getTerm(tag.toLowerCase())?.slug ?? tag.toLowerCase()" />
+        </li>
+      </ul>
+      <hr class="rule mt-8" />
+    </header>
+
+    <div js-if="page.toc.length > 0" class="mb-10">
+      <Toc :headings="page.toc" />
+    </div>
+
+    <Prose :html="page.html" />
+
+    <nav
+      js-if="prev !== undefined || next !== undefined"
+      class="mt-16 grid gap-4 border-t border-base-300/70 pt-8 sm:grid-cols-2"
+      aria-label="Post navigation"
+    >
+      <a
+        js-if="prev !== undefined"
+        class="group rounded-box border border-base-300/70 p-5 transition-colors hover:border-primary/50"
+        :href="`/blog/${prev.slug}`"
+        ><span class="eyebrow">&larr; Previous</span
+        ><span
+          class="mt-2 block font-serif text-lg leading-snug text-base-content transition-colors group-hover:text-primary"
+          >{{ prev.title }}</span
+        ></a
+      ><span js-else></span
+      ><a
+        js-if="next !== undefined"
+        class="group rounded-box border border-base-300/70 p-5 transition-colors hover:border-primary/50 sm:text-right"
+        :href="`/blog/${next.slug}`"
+        ><span class="eyebrow">Next &rarr;</span
+        ><span
+          class="mt-2 block font-serif text-lg leading-snug text-base-content transition-colors group-hover:text-primary"
+          >{{ next.title }}</span
+        ></a
+      ><span js-else></span>
+    </nav>
+  </article>
+  <PostNotFound js-else />
+</template>

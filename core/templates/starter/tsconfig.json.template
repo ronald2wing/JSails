@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDirs": [".", ".jsails/sfc"],
+    "allowArbitraryExtensions": true
+  },
+  "include": [
+    ".jsails/autoload.server.d.ts",
+    ".jsails/register.d.ts",
+    ".jsails/sfc/**/*.tsx",
+    ".jsails/sfc/**/*.script.ts",
+    "pages/**/*.ts",
+    "pages/**/*.tsx",
+    "app/**/*.ts",
+    "server/**/*.ts",
+    "services/**/*.ts",
+    "shared/**/*.ts",
+    "ui/**/*.ts",
+    "ui/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "dist", "public", "out"]
+}

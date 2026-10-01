@@ -1,0 +1,17 @@
+<!--
+  A consistent page masthead: a serif display title, an optional lead
+  paragraph, and a thin rule that separates it from the page body.
+-->
+<script setup lang="ts">
+defineProps<{ title: string; description?: string }>();
+</script>
+
+<template>
+  <header class="mb-10">
+    <h1 class="display text-4xl sm:text-5xl">{{ title }}</h1>
+    <p js-if="description !== undefined" class="mt-4 max-w-prose text-lg text-base-content/65">
+      {{ description }}
+    </p>
+    <hr class="rule mt-8" />
+  </header>
+</template>

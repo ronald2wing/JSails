@@ -1,0 +1,15 @@
+<!--
+  A measured-width wrapper that applies the `.prose` Markdown styles.
+
+  `html` is trusted producer HTML from the content layer's Markdown renderer:
+  rendered at build time from files in the repository, never from a request,
+  which is the documented trust model of `@jsails/content`. `js-html` is the
+  one door for such HTML.
+-->
+<script setup lang="ts">
+defineProps<{ html: string }>();
+</script>
+
+<template>
+  <div class="prose" js-html="html"></div>
+</template>

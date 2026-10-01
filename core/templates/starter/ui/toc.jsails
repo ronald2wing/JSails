@@ -1,0 +1,35 @@
+<!--
+  An in-page table of contents built from the page's heading anchors.
+
+  Rendered only when at least one heading exists; each entry links to the
+  heading's generated id, and H3-and-deeper headings indent one level. A quiet,
+  ruled block rather than a filled card, so it reads as a margin note.
+-->
+<script setup lang="ts">
+import type { TocHeading } from '@jsails/content';
+
+defineProps<{ headings: readonly TocHeading[] }>();
+</script>
+
+<template>
+  <nav
+    js-if="headings.length > 0"
+    class="border-l-2 border-base-300 pl-5"
+    aria-label="Table of contents"
+  >
+    <p class="eyebrow mb-3">On this page</p>
+    <ul class="space-y-1.5 text-sm">
+      <li
+        js-for="heading in headings"
+        :key="heading.id"
+        :class="heading.depth > 2 ? 'pl-4' : undefined"
+      >
+        <a
+          class="text-base-content/65 transition-colors hover:text-primary"
+          :href="`#${heading.id}`"
+          >{{ heading.text }}</a
+        >
+      </li>
+    </ul>
+  </nav>
+</template>

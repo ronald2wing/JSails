@@ -1,0 +1,34 @@
+// jsails.database.js — the database of the app, declared once: the schema CLI
+// (`db:push`, `db:diff`, `db:encrypt`, `seed`, `test`) reads this module's
+// default export, and `jsails.app.js` hands the same settings to the
+// `database()` plugin. It must be a compiled JavaScript module (a `.ts` path is
+// rejected).
+//
+// The `DATABASE_*` variables name the MariaDB server `jamal up` runs, the one
+// Better Auth keeps its tables on. Without `DATABASE_HOST` the app's own tables
+// are in a SQLite file, so building the app, its pages and its test suite need
+// no server. The password never goes here: the data layer reads
+// `DATABASE_PASSWORD` itself. The `jsails` CLI resolves the environment
+// (`.env`, `.env.<JSAILS_ENV>`, the sealed credentials, `.env.local`) before
+// importing this module, and a real environment variable wins over all of them.
+// Nothing connects until the first statement runs.
+//
+// Models under `models/` need no entry: once `npm run build` has compiled them,
+// the schema CLI and the plugin load the generated model registry. Add tables
+// declared elsewhere (`defineTable`) to a `models` list. Run `npm run db:push`
+// to create or change the tables.
+import { defineSchemaConfig } from '@jsails/database/schema';
+
+const { DATABASE_HOST, DATABASE_PORT, DATABASE_USER, DATABASE_NAME, JSAILS_ENV } = process.env;
+
+export const database = DATABASE_HOST
+  ? {
+      dialect: 'mariadb',
+      host: DATABASE_HOST,
+      port: Number(DATABASE_PORT || 3306),
+      user: DATABASE_USER,
+      database: DATABASE_NAME,
+    }
+  : { file: JSAILS_ENV === 'test' ? 'storage/app_test.sqlite' : 'storage/app.sqlite' };
+
+export default defineSchemaConfig({ database });

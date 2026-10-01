@@ -1,0 +1,85 @@
+{
+  "description": "Data layer harness (DAT-01): audit repros and critic predictions against today's stack on SQLite, MariaDB and PostgreSQL, from core/test/database/regressions and packages/database/test/regressions. Server-scoped entries apply to the database suite's legs; DAT-02..DAT-15 empty it.",
+  "kind": "tests",
+  "entries": [
+    {
+      "file": "core/test/database/regressions/ambient-transaction.database.test.ts",
+      "test": [
+        "writes inside a transaction roll back with it",
+        "a write through dataSource.getRepository inside transaction()"
+      ],
+      "failure": {
+        "message": "^the repository write committed on another connection and survived the rollback",
+        "name": "AssertionError"
+      },
+      "reason": "Audit: withRollback/loadFixtures do not roll back writes made through dataSource.getRepository on server drivers. The old stack's transaction() (core/src/database/transaction.ts) keeps its manager in AsyncLocalStorage and only ApplicationRecord.getRepository reads it, so a write through the data source takes another pooled connection, commits on its own and survives the rollback (sql.js joins through the connection lease, so SQLite passes). DAT-04 binds the new stack's transactions at the engine lease (packages/database/test/conformance/transaction proves every lease taken inside a transaction joins it on all three drivers); this repro of the old stack goes when DAT-15b deletes core/src/database.",
+      "fixedBy": "DAT-15b",
+      "databases": ["mariadb", "postgres"]
+    },
+    {
+      "file": "core/test/database/regressions/ambient-transaction.database.test.ts",
+      "test": [
+        "writes inside a transaction roll back with it",
+        "a write through dataSource.manager inside transaction()"
+      ],
+      "failure": {
+        "message": "^the manager write committed on another connection and survived the rollback",
+        "name": "AssertionError"
+      },
+      "reason": "Audit: withRollback/loadFixtures do not roll back writes made through dataSource.getRepository on server drivers. The old stack's transaction() (core/src/database/transaction.ts) keeps its manager in AsyncLocalStorage and only ApplicationRecord.getRepository reads it, so a write through the data source takes another pooled connection, commits on its own and survives the rollback (sql.js joins through the connection lease, so SQLite passes). DAT-04 binds the new stack's transactions at the engine lease (packages/database/test/conformance/transaction proves every lease taken inside a transaction joins it on all three drivers); this repro of the old stack goes when DAT-15b deletes core/src/database.",
+      "fixedBy": "DAT-15b",
+      "databases": ["mariadb", "postgres"]
+    },
+    {
+      "file": "core/test/database/regressions/ambient-transaction.database.test.ts",
+      "test": [
+        "writes inside a transaction roll back with it",
+        "a write through dataSource.getRepository inside withRollback"
+      ],
+      "failure": {
+        "message": "^withRollback left the repository write behind for the next test",
+        "name": "AssertionError"
+      },
+      "reason": "Audit: withRollback/loadFixtures do not roll back writes made through dataSource.getRepository on server drivers. The old stack's withRollback (core/src/database/testing/test-database.ts) rides transaction(), which keeps its manager in AsyncLocalStorage that only ApplicationRecord.getRepository reads, so a write through the data source takes another pooled connection, commits on its own and survives the rollback (sql.js joins through the connection lease, so SQLite passes). DAT-12's withTestTransaction binds at the engine lease, and packages/database/test/testing/rollback-coverage.database.test.ts proves every write path (record pipeline, set writes, link tables, model-set handles, raw SQL, fixtures, factories, seeders) leaves no row behind on all three drivers; this repro of the old stack goes when DAT-15b deletes core/src/database.",
+      "fixedBy": "DAT-15b",
+      "databases": ["mariadb", "postgres"]
+    },
+    {
+      "file": "core/test/database/regressions/ambient-transaction.database.test.ts",
+      "test": [
+        "writes inside a transaction roll back with it",
+        "fixtures loaded inside withRollback"
+      ],
+      "failure": {
+        "message": "^withRollback left the fixture rows behind",
+        "name": "AssertionError"
+      },
+      "reason": "Audit: withRollback/loadFixtures do not roll back writes made through dataSource.getRepository on server drivers. The old stack's loadFixtures saves through dataSource.getRepository (core/src/database/fixtures.ts), and its withRollback rides transaction(), whose manager only ApplicationRecord.getRepository reads, so the fixture rows commit on another pooled connection and survive the rollback (sql.js joins through the connection lease, so SQLite passes). DAT-12's loadFixtures writes through the bound data source's engine lease, and packages/database/test/testing/rollback-coverage.database.test.ts proves fixtures loaded inside withTestTransaction leave no row behind on all three drivers; this repro of the old stack goes when DAT-15b deletes core/src/database.",
+      "fixedBy": "DAT-15b",
+      "databases": ["mariadb", "postgres"]
+    },
+    {
+      "file": "core/test/database/regressions/statement-counts.database.test.ts",
+      "test": [
+        "statement budgets",
+        "loading a has-many relation for many parents costs one statement for the children"
+      ],
+      "failure": {
+        "message": "^expected 2 SELECTs \\(the parents, then their replies\\), got 3:\\n",
+        "name": "AssertionError"
+      },
+      "reason": "Audit: eager loading runs two queries per relation. The loader selects (pk, fk) pairs and then re-selects the same children by primary key, because the hydrated child does not carry its foreign key (core/src/database/relation-loader/loaders.ts). Today's count, 3, is pinned in the message, so a worse count fails as unexpected. DAT-09 loads each relation level with one statement whose rows carry their foreign key (packages/database/src/relation; packages/database/test/conformance/relation/load-plan.database.test.ts counts 100 parents with 200 children each at 2 statements on all three drivers); this repro of the old stack goes when DAT-15b deletes core/src/database.",
+      "fixedBy": "DAT-15b"
+    },
+    {
+      "file": "core/test/database/regressions/statement-counts.database.test.ts",
+      "test": ["statement budgets", "saving a loaded, modified record sends no SELECT"],
+      "failure": {
+        "message": "^expected no SELECT before the UPDATE, got 1:\\n",
+        "name": "AssertionError"
+      },
+      "reason": "Critic prediction: save() on a loaded record pays a SELECT before every UPDATE; TypeORM's SubjectExecutor reloads the row to diff it. Today's count, 1, is pinned in the message, so a second SELECT fails as unexpected. The new stack's save sends the UPDATE alone (packages/database/test/record/pipeline.database.test.ts); the old stack keeps the defect until core/src/database is deleted.",
+      "fixedBy": "DAT-15b"
+    }
+  ]
+}

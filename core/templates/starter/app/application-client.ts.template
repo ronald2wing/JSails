@@ -1,0 +1,19 @@
+/**
+ * Project-local browser client surface.
+ *
+ * Thin re-export of the framework's client runtime entry (`jsails/client`): the
+ * browser entry and the islands import from `../app/application-client.js`, so
+ * the `jsails/client` import lives in this one shim.
+ *
+ * The island directive helpers are re-exported beside `startClient`: a pure
+ * client island wires the same `data-jsails-*` markers a server component
+ * renders, so it needs `useIslandDirectives` and the attribute builders from
+ * the same project-local surface.
+ */
+
+export { startClient, useIslandDirectives, intersectAttrs, pagerAttrs } from 'jsails/client';
+export type {
+  IslandActionHandlers,
+  IslandDirectiveOptions,
+  ServerComponentPagerOptions,
+} from 'jsails/client';

@@ -1,0 +1,15 @@
+import { jsails } from '@jsails/dev';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite';
+
+/**
+ * The build of the app, server and browser alike: `jsails()` reads the project
+ * and declares both environments.
+ *
+ * The server modules are compiled to `dist/`, one file per source, with
+ * `dist/manifest.js` naming everything the app registers. The browser entry,
+ * `client/main.ts`, is bundled into content-hashed files under
+ * `public/assets/`, which a layout links through `context.clientAssets()`. A
+ * browser module that reaches a `*.server.*` module fails the build.
+ */
+export default defineConfig({ plugins: [jsails(), tailwindcss()] });
