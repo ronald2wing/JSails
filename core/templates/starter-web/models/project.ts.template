@@ -1,0 +1,27 @@
+/**
+ * Project model: an example of a tenant-owned record.
+ *
+ * `tenant: 'tenantId'` holds every query for this model to the current tenant.
+ * The `@jsails/tenancy` plugin sets that tenant for a request only after the
+ * signed-in user is confirmed as a member, so a page or API route reads and
+ * writes only that tenant's projects. A new project is stamped with the current
+ * tenant on insert. With no current tenant (a global request, a job dispatched
+ * without one, or a command that has not called `runWithTenant`), reads return
+ * nothing and writes are refused.
+ *
+ * The build derives the `project` table from the declared fields: `tenantId`
+ * holds the owning tenant's id and `name` is a string. `npm run build` compiles
+ * the model and `npm run db:push` creates the table. The index on `tenantId`
+ * serves the filter every scoped query adds.
+ */
+import { ApplicationRecord, type ModelOptions } from '@jsails/database';
+
+export class Project extends ApplicationRecord {
+  static readonly model = {
+    tenant: 'tenantId',
+    indexes: [{ columns: ['tenantId'] }],
+  } satisfies ModelOptions<Project>;
+
+  declare tenantId: number;
+  declare name: string;
+}
