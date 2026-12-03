@@ -50,11 +50,11 @@
     "test:watch": "node ../../scripts/run-tests.mjs --watch"
   },
   "dependencies": {
-    "typeorm": "1.1.1"
+    "typeorm": "1.1.3"
   },
   "peerDependencies": {
     "jsails": "^1.0.0",
-    "mysql2": "^3.24.5",
+    "mysql2": "^3.25.0",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
@@ -70,7 +70,7 @@
     "@jsails/media": "^1.0.0",
     "@jsails/notifications": "^1.0.0",
     "jsails": "^1.0.0",
-    "mysql2": "^3.24.5",
+    "mysql2": "^3.25.0",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },

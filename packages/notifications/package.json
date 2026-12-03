@@ -41,7 +41,7 @@
   },
   "peerDependencies": {
     "jsails": "1.0.0",
-    "typeorm": "^1.1.1"
+    "typeorm": "^1.1.3"
   },
   "peerDependenciesMeta": {
     "typeorm": {
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "jsails": "1.0.0",
-    "typeorm": "^1.1.1"
+    "typeorm": "^1.1.3"
   },
   "engines": {
     "node": ">=26.0.0"
