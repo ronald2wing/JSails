@@ -67,7 +67,7 @@
     "@jsails/cache": "^1.0.0",
     "@jsails/database": "^1.0.0",
     "jsails": "^1.0.0",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   },
   "engines": {
     "node": ">=26.0.0"
