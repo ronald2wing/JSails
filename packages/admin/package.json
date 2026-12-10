@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "jsails": "^1.0.0",
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "zod": "^4.6.7"
   },
   "engines": {

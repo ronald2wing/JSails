@@ -33,7 +33,7 @@
     "test:watch": "node ../../scripts/run-tests.mjs --watch"
   },
   "dependencies": {
-    "rolldown": "~1.3.4"
+    "rolldown": "~1.4.0"
   },
   "peerDependencies": {
     "jsails": "1.0.0",
