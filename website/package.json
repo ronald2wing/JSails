@@ -16,7 +16,7 @@
   "dependencies": {
     "@jsails/content": "file:../packages/content",
     "jsails": "file:../core",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@jsails/dev": "file:../packages/dev",
