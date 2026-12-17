@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "markdown-it": "^15.0.3",
-    "shiki": "^4.6.0"
+    "shiki": "^4.6.1"
   },
   "peerDependencies": {
     "jsails": "^1.0.0",
