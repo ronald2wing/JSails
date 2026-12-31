@@ -42,13 +42,13 @@
   },
   "peerDependencies": {
     "@jsails/database": "^1.0.0",
-    "@preact/signals": "^2.11.3",
+    "@preact/signals": "^2.12.0",
     "jsails": "^1.0.0"
   },
   "devDependencies": {
     "@jsails/database": "^1.0.0",
     "jsails": "^1.0.0",
-    "typeorm": "^1.1.3",
+    "typeorm": "^1.1.4",
     "zod": "^4.6.7"
   },
   "engines": {
